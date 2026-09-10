@@ -16,8 +16,8 @@
 
 ## 快速开始
 
-1. 安装 **Minecraft 1.12.2** + [Cleanroom](https://github.com/CleanroomMC/Cleanroom)(JDK 21+ 运行环境)
-2. 安装 [AE2 Unofficial Extended Life](https://www.curseforge.com/minecraft/mc-mods/ae2-extended-life) v0.56.7 或更高
+1. 安装 **Minecraft 1.12.2**,加载器推荐 [Cleanroom](https://github.com/CleanroomMC/Cleanroom);纯 Forge 亦可,需另装 [MixinBooter](https://www.curseforge.com/minecraft/mc-mods/mixin-booter) 提供 mixin 支持
+2. 安装 [AE2 Unofficial Extended Life](https://www.curseforge.com/minecraft/mc-mods/ae2-extended-life) v0.56.7+(CurseForge 1.12.2 线的全部历史构建均兼容)
 3. 从 [Releases](https://github.com/shinyashen/AE2-VM-1.12/releases) 下载 `ae2_vm_112-x.y.z.jar`,放进 `mods/` 目录
 4. 完成。VM 在合成计算时自动接管,无需任何手动操作;`proxyEnabled` 配置项可整体开关
 
