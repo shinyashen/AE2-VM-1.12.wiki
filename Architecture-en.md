@@ -1,0 +1,64 @@
+[中文](Architecture) | English
+
+# Architecture & Design
+
+This page covers three things: **how the VM hooks into AE2** (and why root-node replacement), **what the VM looks like inside** (bytecode and execution), and **how correctness is backstopped** (the guard system). The feature list lives in [Features](Features-en); the math lives in the [solver page](MultiPatternSolver-en).
+
+## 1. Hook-in: root-node replacement
+
+Upstream (1.21) intercepts requests at `CraftingService.beginCraftingCalculation` and returns its own `ICraftingPlan`. On 1.12, `CraftingCPUCluster.submitJob` only accepts the internal `CraftingJob` type (a hard instanceof), so an interception layer is impossible.
+
+This port uses **root-node replacement** instead: `CraftingJobMixin` swaps the job's root node for a `VMRootNode` — its `request()` runs the VM, and `setJob()/getPlan()/dive()` feed the VM plan back into AE2's native job lifecycle (simulation, missing-items display and CPU execution are all reused unchanged). On VM failure the vanilla recursion tree takes over. The result is "replace the entry point, stay compatible with everything downstream", including AE2CT's display-tree dependency.
+
+Keys accordingly changed from 1.21's `AEKey` to `IAEItemStack` type keys (equals semantics = isSameType).
+
+## 2. Compilation: pattern → bytecode
+
+Each pattern compiles into a straight-line bytecode program:
+
+- **Output & record**: output key into the constant pool, DUP + RecordPattern binds the pattern reference (half of the bundle key);
+- **Input rows**: each condensed input compiles to "extract stock → multiply craft count → sub-craft call / missing report";
+- **Substitute slots**: replaceable inputs compile to a FUZZY_SLOT marker plus per-variant EXTRACTs; execution picks among variants by live stock;
+- **Catalyst / durability**: inputs that come back are detected once (return amount = Long.MAX_VALUE → CATALYST_SEED; finite → DURABILITY_TOOL);
+- **Fluid normalization**: AE2FC packet-form inputs normalize to drop-form keys, ordinary items are size-normalized; fluid keys keep their mB amount (sub-craft queries depend on it);
+- **Batch pre-compilation**: new patterns compile immediately on grid recalculation (mixin hook), so the first request never pays compile cost.
+
+## 3. Execution: stack machine semantics
+
+- **Zero recursion**: instructions run in order; sub-crafts are CALL instructions, not language-level recursion; demand flows through explicit structures;
+- **BigInteger**: all quantity math is unbounded — x1/x2 boundaries, 10^9 chains, long accumulations cannot overflow;
+- **Fast paths**: the integer-heavy paths run on longs (0–1023 pre-allocation, powers of two, `Math.addExact/multiplyExact`) and fall back to BigInteger only on overflow — BigInteger semantics at long speed;
+- **Stock-aware splitting**: every key consumes stock first and crafts the shortfall; exact and fuzzy slots split independently.
+
+## 4. The JIT bundle: capture once, replay forever
+
+A bundle is a real execution trace captured at "1 craft" scale; any later demand of n crafts replays it scaled by n, O(1). Three design keys:
+
+1. **Composite key (key, bytecode)**: pattern-set changes invalidate automatically; multiple patterns per output key coexist;
+2. **Transitive subChoices**: a bundle records which pattern each direct sub-call resolved to at capture time, merged from child bundles; replay compares against the current resolution and re-captures on mismatch — this is what makes hot pattern edits safe;
+3. **missingSubKeys**: a shortfall bundle records *which keys* were missing — the data carrier for aggregated missing reports, and the basis for the [shortfall retry](Features-en).
+
+## 5. The guard system (correctness before speed)
+
+| Guard | Problem it catches | Mechanism |
+|---|---|---|
+| Dead-cycle pre-prune | Mutually-input dead rings selecting a pattern that can never fire | Recipe exchange graph SCC: self-loops always pruned; prune only if seedless *and* externally unfed; external supply = an off-ring key's producer outputs a ring member (siblings don't count, by-product inflow does); single-candidate contention skips the analysis; runtime guard backstops |
+| JIT composite key + subChoices | Replaying stale traces after pattern edits | Bytecode fingerprint in the key + pre-replay sub-call resolution comparison |
+| Plan re-verification (planMatchesStock) | Cached plans stale against live stock | On hit, re-verify used-coverage and shortfall-fill; otherwise slow path |
+| Version gating (PATTERN_SET_VERSION) | Whole caches stale after pattern-set changes | Grid mixin detects pattern-set identity fingerprint → AtomicLong bump → bundle & plan caches cleared together |
+| CALL slot gating | Fuzzy-slot sub-call resolving to a non-craftable pattern | Execution-time check that the resolved pattern still produces the key; **root excluded** (root CALLs belong to findRootPattern) |
+| Solver confirmation gate | Solver model distortion producing a worse plan | Mixed assignment adopted only after a real replay confirms strictly fewer missing |
+| Shortfall retry (shortfallRetryable) | Restocked re-plans replaying stale shortfalls | A missing key satisfiable under new stock is genuinely re-executed |
+
+Design red lines: **no optimization may bypass a guard**. Bundle keys must be fully qualified; capture must not pollute sandbox state; solver adoption requires the confirmation gate; execution-time validation never applies to root.
+
+## 6. Performance structure (summary; data on the [performance page](Performance-en))
+
+- O(patterns + edges) demand propagation; shared DAG nodes replay once;
+- Plan memoization: repeated requests return in microseconds (after live-stock re-verification);
+- Two-layer fuzzy-family caching: sandbox family lists keyed by item, plus the VM's composed families (substitution group ∪ NBT family);
+- Solver fast path: long[] cascades + stock pre-read, BigInteger fallback on overflow.
+
+## 7. Tests drive the design
+
+Every guard and fix was driven by differential testing: the Thunderbolt reference suite (13 families × 3 stock modes, with 1.21 concepts encoded as real 1.12 pattern shapes) sets the capability baseline, plus purpose-built regression cases. Real semantic gaps the differential testing exposed (catalyst seed self-satisfaction, exact slots swallowing substitution groups, stock snapshots missing families, stale bundles) are all pinned by regression tests. Details on the [testing page](Testing-en).

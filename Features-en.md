@@ -1,0 +1,98 @@
+[中文](Features) | English
+
+# Features
+
+Mechanics of every ported feature. For design motivation and implementation details see [Architecture](Architecture-en).
+
+## Computation engine
+
+### Stack-based VM
+
+Each pattern is pre-compiled into bytecode (18 instructions: constant push, arithmetic, ceiling division, sub-craft calls, stock extraction, output re-insertion) whenever the network recalculates. Execution is an ordered stack machine whose operand values are **unbounded BigIntegers** — overflow is impossible from the ground up. Small values (0–1023) are pre-allocated and powers of two take a fast path, keeping the common case cheap. There is no recursion anywhere in the pipeline; stack overflows cannot happen.
+
+### JIT bundle cache
+
+The first time a pattern executes, one real execution trace at "1 craft" scale is captured into a bundle; any later demand on the same pattern replays it scaled by n, in O(1). Sub-tree demands are carried as "needs" references rather than folded, so scaling never double-counts. Bundles persist per grid across requests.
+
+The cache key is a **composite of (output key, compiled bytecode)**: any pattern edit changes the bytecode fingerprint and invalidates stale bundles, and several patterns for the same output key can coexist. Before replay, the bundle also verifies that "the pattern each sub-call resolved to at capture time" (the recorded subChoices, merged transitively) still matches the current resolution — otherwise it re-captures. This closes the 1.12 equivalent of upstream's PatternRefreshReuse bug: after a player edits patterns, a stale cache could replay frozen sub-trees of patterns that no longer exist.
+
+### Demand propagation
+
+For Fibonacci-style exponential chains the VM does not expand nodes one by one; it performs a single O(patterns + edges) demand propagation over the pattern graph, and DAG nodes shared between branches replay only once. This is what makes 10^9-scale chains finish in milliseconds.
+
+### Recursion & self-reference
+
+- `A + B → 2A` amplifiers: allocation is corrected by net gain; the self-key converges to a one-time seed.
+- A seedless self-reference reports exactly 1 missing startup unit — no more, no less.
+
+### Catalyst feedback loops
+
+Closed by-product loops (e.g. `A → 2B → E + D → A`) are seeded exactly under a working-capital model: forward simulation determines the required startup stock, with deadlock injection and Tarjan SCC for liveness. Lossy decreasing loops (e.g. `3A → 2B → D`, where A degrades each cycle) report exactly 2 missing startup units. Every loop shape has a explainable minimal-seed semantics.
+
+### Conversion ring conservation
+
+Pure conversion rings (value merely moving between keys, never growing) are validated with BigInteger fractional ring values; when seedless, the request reports exactly the lowest-value key missing instead of looping meaninglessly.
+
+### Durability tools
+
+`amount × ceil(times / uses)` computes tool counts in closed form (a 100-use tool lighting 10,000 fires needs 100 tools — not 10,000, and never 99). Three detection paths (container items, damage deltas, NBT transfer) cover how different mods encode returned inputs.
+
+## Correctness guards
+
+### Dead-cycle pre-pruning
+
+When two outputs are each other's inputs (e.g. steel dust ↔ steel ingot) with no stock of either and no external supply, neither pattern should ever be scheduled — the vanilla planner would pick one and report it missing. During resolution the VM runs an SCC analysis over the recipe exchange graph: **self-loops are always pruned; an SCC is pruned only when it is seedless and externally unfed**. "External supply" means a producer of an off-ring key outputs a ring member (sibling candidates do not count as supply; by-product inflow does). Seeded, externally fed and back-flowing rings are all kept. Single-candidate contention skips the whole analysis, and a runtime guard backstops the pre-pruner. Equivalent to upstream's GTL CYCLE-AWARE feature.
+
+### Plan memoization + version gating
+
+A (request key, amount, pattern-set version) → plan cache turns repeated identical requests into microsecond-level hits. A hit is never trusted blindly — the live stock is re-verified (planned consumption must still be covered, past shortfalls must have been filled) before returning. Any pattern-set change is sensed through a global version (AtomicLong): the grid mixin bumps it when the pattern-set identity fingerprint changes, and the bundle and plan caches are cleared together. Removing an intermediate pattern forces the request to report missing rather than replay a stale chain.
+
+### Solver confirmation gate
+
+A mixed assignment from the solver is adopted only after one real replay confirms **strictly fewer** total missing items; model distortion can only fail the confirmation and keep the original plan. The solver can never make a plan worse.
+
+### Shortfall retry
+
+In the "plan shows missing → player restocks → recalculate" scenario, a missing key that becomes satisfiable under the new stock is genuinely re-executed instead of replaying the stale shortfall.
+
+## Multi-pattern assignment (see the [solver page](MultiPatternSolver-en))
+
+When one output has several patterns, greedy single-pick can over-demand some leaf. On shortfall the VM launches a solver: enumerate → split-weight local search → synthesize a **virtual pattern** expressing the mixed ratio (e.g. 5 crafts = 4×A + 1×B), subject to the confirmation gate. This closed upstream's only remaining FALSE_POSITIVE (`multi-dag/fibonacci/minimum`, carried since v1.9.6) with zero missing.
+
+## Compatibility
+
+### Fluid patterns (AE2FC-Rework)
+
+Fluids are represented as fake item keys; compilation normalizes packet form to the canonical drop form (mB carried on the AE stack size). The native fluid channel is authoritative when present, and AE2FC's own item-channel fakes are excluded to avoid double counting. Deep fluid sub-crafts — craftable fluids with partial stock — resolve correctly.
+
+### Pattern unwrapping
+
+Scaled* "double/scaled" wrapper patterns are defensively unwrapped (reflective getOriginal, depth cap 8); bytecode and plan keys anchor to the original pattern, so third-party scaling add-ons work out of the box.
+
+### Fuzzy substitution
+
+Substitution groups + FUZZY_SLOT slot markers; processing patterns default to a same-item fuzzy family. Exact-slot and fuzzy-slot demands are **separate**: substitute stock only ever satisfies fuzzy slots, never exact ones. Fuzzy family lookups have two key-cached layers (sandbox family lists + the VM's composed family = substitution group ∪ NBT family), cutting the fuzzy scenario from 17.7 ms to 4.75 ms.
+
+### AE2CT compat
+
+The VM plan builds a LiteCraftTreeNode display tree directly (via a @Pseudo mixin), keeping AE2CT's crafting previews working.
+
+## Integration
+
+### Public API
+
+- `AE2VMCrafting.isLoaded()` / `calculateSync()` (synchronous calculate; upstream is CompletableFuture-shaped — see [Differences](Differences-and-Roadmap-en))
+- `getBatchRemainder()` for requests beyond Long.MAX_VALUE
+- `pickBestPattern` minimum-output guard, ignore-fix, T1 exact / T3 fuzzy resolution
+
+### Third-party gating
+
+The `AE2VMCraftingRegistry` whitelist: only registered machine sources go through the VM; everything unregistered keeps vanilla behavior.
+
+### Pattern pre-compilation
+
+New patterns compile immediately when the grid recalculates (CraftingGridCacheMixin), so the first request never pays compilation cost.
+
+### Fallback
+
+Anything the VM cannot handle falls back to the vanilla recursion tree; `proxyEnabled` disables the whole proxy.
