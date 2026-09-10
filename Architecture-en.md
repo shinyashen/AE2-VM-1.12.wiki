@@ -17,15 +17,15 @@ Keys accordingly changed from 1.21's `AEKey` to `IAEItemStack` type keys (equals
 Each pattern compiles into a straight-line bytecode program:
 
 - **Output & record**: output key into the constant pool, DUP + RecordPattern binds the pattern reference (half of the bundle key);
-- **Input rows**: each condensed input compiles to "extract stock → multiply craft count → sub-craft call / missing report";
+- **Input rows**: each condensed input compiles to "extract stock → multiply craft count → sub-pattern call / missing report";
 - **Substitute slots**: replaceable inputs compile to a FUZZY_SLOT marker plus per-variant EXTRACTs; execution picks among variants by live stock;
 - **Catalyst / durability**: inputs that come back are detected once (return amount = Long.MAX_VALUE → CATALYST_SEED; finite → DURABILITY_TOOL);
-- **Fluid normalization**: AE2FC packet-form inputs normalize to drop-form keys, ordinary items are size-normalized; fluid keys keep their mB amount (sub-craft queries depend on it);
+- **Fluid normalization**: AE2FC packet-form inputs normalize to drop-form keys, ordinary items are size-normalized; fluid keys keep their mB amount (sub-pattern queries depend on it);
 - **Batch pre-compilation**: new patterns compile immediately on grid recalculation (mixin hook), so the first request never pays compile cost.
 
 ## 3. Execution: stack machine semantics
 
-- **Zero recursion**: instructions run in order; sub-crafts are CALL instructions, not language-level recursion; demand flows through explicit structures;
+- **Zero recursion**: instructions run in order; sub-patterns are CALL instructions, not language-level recursion; demand flows through explicit structures;
 - **BigInteger**: all quantity math is unbounded — x1/x2 boundaries, 10^9 chains, long accumulations cannot overflow;
 - **Fast paths**: the integer-heavy paths run on longs (0–1023 pre-allocation, powers of two, `Math.addExact/multiplyExact`) and fall back to BigInteger only on overflow — BigInteger semantics at long speed;
 - **Stock-aware splitting**: every key consumes stock first and crafts the shortfall; exact and fuzzy slots split independently.

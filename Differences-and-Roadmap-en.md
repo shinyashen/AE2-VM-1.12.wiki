@@ -13,7 +13,7 @@
 | blocked-mods crash logic | An upstream anti-specific-mod feature with no 1.12 counterpart |
 | `ae2lt-recipes/` benchmark recipe JSON | 1.21 semantic assets, not directly reusable |
 | rv4 adaptation line / 26.1.2 port line | Different platforms (1.10.2-forge / non-MC); this project develops directly on AE2UEL |
-| GTL-specific mixins (virtual circuits / reserve locks) | No GTLCore on 1.12; dead-cycle pre-pruning natively implements the equivalent capability (modeled on CYCLE-AWARE) |
+| GTL-specific mixins (virtual circuits / reserve locks) | No GTLCore on 1.12; dead-cycle pre-pruning natively implements the equivalent capability (modeled on GTL CYCLE-AWARE; upstream mainline has included it since v1.13.12) |
 
 ## Semantic gap (GAP) status: all fixed
 

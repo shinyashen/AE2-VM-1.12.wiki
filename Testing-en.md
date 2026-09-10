@@ -27,7 +27,7 @@ Correctness is not asserted by eyeballing — it is **checked line-by-line again
 | Fuzzy family | 13 | v1.10.5 exact-slot vs substitute-slot demand separation, substitution group registration semantics, craftable sub-item with partial stock still schedules, NBT variants in usedItems |
 | JIT / reuse / plan gating | 10 | JitReuseTest 4 + PlanReuseGuardTest 3 (stock re-verification pure functions + version invalidation) + ScaledUnwrapTest 2, plus lifecycle cases |
 | Dead-cycle pre-prune | 10 | mutual-ring detection, self-loop always pruned, seeded ring kept, external input feeds ring, sibling candidates don't feed, by-product inflow feeds, deep chain non-ring, pruning keeps healthy candidates, all-pruned fallback, end-to-end healthy path |
-| Boundary family | 42+2+2 etc. | stock-aware sub-craft off-by-one matrix (42 parameterized), craftable-fluid last-unit delivery (35 parameterized), fluid bucket boundary, x1/x2, multi-pattern solver regression 5, partial-stock chains 3 (GAP-2 audit) |
+| Boundary family | 42+2+2 etc. | stock-aware sub-pattern off-by-one matrix (42 parameterized), craftable-fluid last-unit delivery (35 parameterized), fluid bucket boundary, x1/x2, multi-pattern solver regression 5, partial-stock chains 3 (GAP-2 audit) |
 | Fluid compat | 8 | against the real AE2 Fluid Craft Rework classes (ObjectHolder fields hand-filled on plain JVM): drop NBT identity and mB carrying, long amount decoding, packet-key encoding and over-amount rejection, compile-time normalization, full-VM chain on real item keys |
 | VMTest / PerfReportTest | 6 + 5 | bytecode builder / CALL_BY_KEY / request wrapping / DIV_ROUNDUP units; performance informational (see the [performance page](Performance-en)) |
 

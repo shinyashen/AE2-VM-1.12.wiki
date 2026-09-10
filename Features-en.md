@@ -8,7 +8,7 @@ Mechanics of every ported feature. For design motivation and implementation deta
 
 ### Stack-based VM
 
-Each pattern is pre-compiled into bytecode (18 instructions: constant push, arithmetic, ceiling division, sub-craft calls, stock extraction, output re-insertion) whenever the network recalculates. Execution is an ordered stack machine whose operand values are **unbounded BigIntegers** — overflow is impossible from the ground up. Small values (0–1023) are pre-allocated and powers of two take a fast path, keeping the common case cheap. There is no recursion anywhere in the pipeline; stack overflows cannot happen.
+Each pattern is pre-compiled into bytecode (18 instructions: constant push, arithmetic, ceiling division, sub-pattern calls, stock extraction, output re-insertion) whenever the network recalculates. Execution is an ordered stack machine whose operand values are **unbounded BigIntegers** — overflow is impossible from the ground up. Small values (0–1023) are pre-allocated and powers of two take a fast path, keeping the common case cheap. There is no recursion anywhere in the pipeline; stack overflows cannot happen.
 
 ### JIT bundle cache
 
@@ -41,7 +41,7 @@ Pure conversion rings (value merely moving between keys, never growing) are vali
 
 ### Dead-cycle pre-pruning
 
-When two outputs are each other's inputs (e.g. steel dust ↔ steel ingot) with no stock of either and no external supply, neither pattern should ever be scheduled — the vanilla planner would pick one and report it missing. During resolution the VM runs an SCC analysis over the recipe exchange graph: **self-loops are always pruned; an SCC is pruned only when it is seedless and externally unfed**. "External supply" means a producer of an off-ring key outputs a ring member (sibling candidates do not count as supply; by-product inflow does). Seeded, externally fed and back-flowing rings are all kept. Single-candidate contention skips the whole analysis, and a runtime guard backstops the pre-pruner. Equivalent to upstream's GTL CYCLE-AWARE feature.
+When two outputs are each other's inputs (e.g. steel dust ↔ steel ingot) with no stock of either and no external supply, neither pattern should ever be scheduled — the vanilla planner would pick one and report it missing. During resolution the VM runs an SCC analysis over the recipe exchange graph: **self-loops are always pruned; an SCC is pruned only when it is seedless and externally unfed**. "External supply" means a producer of an off-ring key outputs a ring member (sibling candidates do not count as supply; by-product inflow does). Seeded, externally fed and back-flowing rings are all kept. Single-candidate contention skips the whole analysis, and a runtime guard backstops the pre-pruner. Upstream has carried the same capability in its mainline since v1.13.12 (cycle-aware pattern selection, originating from the GTL CYCLE-AWARE feature); this port is an independent implementation, pinned by ten dedicated tests.
 
 ### Plan memoization + version gating
 
@@ -63,7 +63,7 @@ When one output has several patterns, greedy single-pick can over-demand some le
 
 ### Fluid patterns (AE2FC-Rework)
 
-Fluids are represented as fake item keys; compilation normalizes packet form to the canonical drop form (mB carried on the AE stack size). The native fluid channel is authoritative when present, and AE2FC's own item-channel fakes are excluded to avoid double counting. Deep fluid sub-crafts — craftable fluids with partial stock — resolve correctly.
+Fluids are represented as fake item keys; compilation normalizes packet form to the canonical drop form (mB carried on the AE stack size). The native fluid channel is authoritative when present, and AE2FC's own item-channel fakes are excluded to avoid double counting. Deep fluid sub-patterns — craftable fluids with partial stock — resolve correctly.
 
 ### Pattern unwrapping
 
@@ -71,7 +71,7 @@ Scaled* "double/scaled" wrapper patterns are defensively unwrapped (reflective g
 
 ### Fuzzy substitution
 
-Substitution groups + FUZZY_SLOT slot markers; processing patterns default to a same-item fuzzy family. Exact-slot and fuzzy-slot demands are **separate**: substitute stock only ever satisfies fuzzy slots, never exact ones. Fuzzy family lookups have two key-cached layers (sandbox family lists + the VM's composed family = substitution group ∪ NBT family), cutting the fuzzy scenario from 17.7 ms to 4.75 ms.
+Substitution groups (called *replacement groups* in upstream docs — the 1.12 API name is `canSubstitute`) + FUZZY_SLOT slot markers; processing patterns default to a same-item fuzzy family. Exact-slot and fuzzy-slot demands are **separate**: substitute stock only ever satisfies fuzzy slots, never exact ones. Fuzzy family lookups have two key-cached layers (sandbox family lists + the VM's composed family = substitution group ∪ NBT family), cutting the fuzzy scenario from 17.7 ms to 4.75 ms.
 
 ### AE2CT compat
 
