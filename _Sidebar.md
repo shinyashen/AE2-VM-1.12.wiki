@@ -1,24 +1,18 @@
-> **[中文](Home) / [English](Home-en)**
-
 ## 开始
 
-- [主页(Home)](Home)
-- [功能明细(Features)](Features)
-- [架构与设计(Architecture)](Architecture)
-- [多样板分配求解器(MultiPatternSolver)](MultiPatternSolver)
+- [主页 / Home](Home) · [EN](Home-en)
+- [功能明细 / Features](Features) · [EN](Features-en)
+- [架构与设计 / Architecture](Architecture) · [EN](Architecture-en)
+- [多样板分配求解器 / MultiPatternSolver](MultiPatternSolver) · [EN](MultiPatternSolver-en)
 
 ## 数据与验证
 
-- [性能(Performance)](Performance)
-- [测试(Testing)](Testing)
+- [性能 / Performance](Performance) · [EN](Performance-en)
+- [测试 / Testing](Testing) · [EN](Testing-en)
 
 ## 参考
 
-- [差异与路线(Differences-and-Roadmap)](Differences-and-Roadmap)
-
----
-
-**English**: start at [Home-en](Home-en) — every page links to its English twin at the top.
+- [差异与路线 / Differences](Differences-and-Roadmap) · [EN](Differences-en)
 
 ---
 
