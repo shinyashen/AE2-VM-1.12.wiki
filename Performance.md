@@ -12,7 +12,24 @@
 ## 最新发版基准
 
 <!-- ci-benchmarks:start -->
-尚无发版数据——v1.0.0 发布后由 CI 自动填充。
+**v1.0.0** · 2026-09-11 · GitHub Actions runner (ubuntu-latest, JDK 25) — values are for cross-release trend comparison only
+
+Tests: 193 (OK)
+
+| Suite | Result |
+|---|---|
+| Lightning benchmark | 39/39 SUPPORTED, falsePositive=0, engineError=0, timeout=0, total 185.4 ms |
+| Boundary benchmark | 37/37 ok (feasible=36) |
+
+**Micro-benchmarks**
+
+```
+[perf] case=fib24x1e9empty rounds=5 coldMedian=1.903ms coldMin=1.877ms hotMedian=0.901ms hotMin=0.576ms (150 hot samples)
+[perf] case=conversionRing cold=1.413ms hotMedian=0.534ms hotMin=0.388ms (25 hot samples)
+[perf] case=solverFib12Minimum cold=4.809ms hotMedian=3.917ms hotMin=3.492ms (15 hot samples)
+[perf] case=fib32x1e9 rounds=5 coldMedian=1.983ms coldMin=1.847ms hotMedian=0.778ms hotMin=0.644ms (100 hot samples)
+[perf] case=deadCycleGuard rounds=5 ringMedian=9.81us ringMin=7.92us chain24Median=23.77us chain24Min=18.17us (10000 samples each)
+```
 <!-- ci-benchmarks:end -->
 
 ## 参考数据(2026-09-11,手工测量,Windows 构建机 / JDK 25,master @ 0b06429~0beec0e)
