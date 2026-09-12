@@ -22,10 +22,11 @@
 | GAP-1 | "Plan missing → restock → recalculate" replayed stale shortfalls | shortfallRetryable: a shortfall key that becomes satisfiable under new stock is genuinely re-executed |
 | GAP-2 | Fuzzy slot with no exact-variant stock but craftable substitute variants reported missing | resolver T2.5: after T1 fails, walk the fuzzy group for a craftable substitute variant and return its pattern |
 | GAP-3 | Stale caches after pattern-set changes produced wrong plans | Version gating (PATTERN_SET_VERSION + grid identity fingerprint) plus CALL-slot execution-time validation (root excluded) as double insurance |
+| GAP-4 | Net-amplifying mutual rings (the gaia family) scheduled dissolve-only, stalling the CPU on missing inputs | The ring solver: algebraic folding + a two-pass gate + the material-closure adoption gate; family coverage includes byproduct intermediates, external fuel, byproduct-rooted orders and coupled rings (see [Features](Features-en#amplifying-crafting-rings-net-growing-loops)) |
 
 ## Future plans
 
-- No active engine-side work (performance and capability face are both closed — see the [performance page](Performance-en));
+- No active engine-side work (the ring-solver family has landed; the capability face and performance are both closed — see the [performance page](Performance-en));
 - Future versions evolve with issue reports and upstream features.
 
 ## Documentation

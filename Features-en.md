@@ -33,6 +33,17 @@ Closed by-product loops (e.g. `A → 2B → E + D → A`) are seeded exactly und
 
 Pure conversion rings (value merely moving between keys, never growing) are validated with BigInteger fractional ring values; when seedless, the request reports exactly the lowest-value key missing instead of looping meaninglessly.
 
+### Amplifying crafting rings (net-growing loops)
+
+Mutual rings that net-grow per round (the gaia-spirit shape: `4 spirits → ingot`, `1 ingot → 12 spirits`, netting 8 spirits per round). Propagation alone only ever schedules the dissolve side of such a ring, and the CPU stalls on missing ingots. The ring solver folds it **algebraically**: pattern counts are solved to the material-minimal least fixed point and the whole ring collapses into a single gross-flow bundle (emissions inserted before extractions, in-ring turnover self-consistent), with the startup working capital disclosed separately and exactly. The whole family is covered:
+
+- **Byproduct intermediates**: a ring routed through a key that only exists as a byproduct (the solver's T4 fallback brings the intermediate into the graph);
+- **External-fuel rings**: fuel keys (no producer inside the ring) are ordinary ingredient demand, shortfalls reported honestly;
+- **Byproduct-rooted orders**: ordering the byproduct directly sizes the request by the byproduct's own per-craft output and drives the whole ring;
+- **Coupled ring chains**: consumer rings solve first and their solved net draws write back into the supplier rings' floors, so suppliers size themselves on the amplified demand.
+
+Net-losing cycles, pure conversion rings and catalyst loops are **not** the ring solver's job — they are handled with exact semantics by the lossy working-capital model, the conversion conservation check and the catalyst seed machinery respectively; the gates keep every family in its place.
+
 ### Durability tools
 
 `amount × ceil(times / uses)` computes tool counts in closed form (a 100-use tool lighting 10,000 fires needs 100 tools — not 10,000, and never 99). Three detection paths (container items, damage deltas, NBT transfer) cover how different mods encode returned inputs.

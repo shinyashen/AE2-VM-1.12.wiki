@@ -49,16 +49,29 @@ A bundle is a real execution trace captured at "1 craft" scale; any later demand
 | CALL slot gating | Fuzzy-slot sub-call resolving to a non-craftable pattern | Execution-time check that the resolved pattern still produces the key; **root excluded** (root CALLs belong to findRootPattern) |
 | Solver confirmation gate | Solver model distortion producing a worse plan | Mixed assignment adopted only after a real replay confirms strictly fewer missing |
 | Shortfall retry (shortfallRetryable) | Restocked re-plans replaying stale shortfalls | A missing key satisfiable under new stock is genuinely re-executed |
+| Ring adoption gate (material closure) | Ring-solver model distortion producing a bad plan | Two structural/material passes + per-member material closure re-verification; on violation the fold is abandoned and the propagation plan stays in force |
 
-Design red lines: **no optimization may bypass a guard**. Bundle keys must be fully qualified; capture must not pollute sandbox state; solver adoption requires the confirmation gate; execution-time validation never applies to root.
+Design red lines: **no optimization may bypass a guard**. Bundle keys must be fully qualified; capture must not pollute sandbox state (claim extracts are delta-accounted and restocked on revert); solver adoption requires the confirmation gate; execution-time validation never applies to root.
 
-## 6. Performance structure (summary; data on the [performance page](Performance-en))
+## 6. The ring solver (algebraic folding of amplifying rings)
+
+Net-amplifying mutual rings (the gaia-loop family) are scheduled by a dedicated ring solver, layered apart from demand propagation and the guard system:
+
+1. **Detection**: Tarjan SCC over the resolver graph (including the T4 byproduct fallback — a key with exactly one any-slot producer joins the graph through it);
+2. **Two passes**: a structural pass (cover excludes stock — the ring must close on its own production; net-losing cycles diverge here and are declined no matter how much stock exists), then the material pass with stock, solved from below — the least fixed point is the material-minimal plan;
+3. **Folding**: the whole ring collapses into a single gross-flow bundle — emissions inserted before extractions, in-ring turnover self-consistent; startup working capital is disclosed separately;
+4. **Coupling**: cross-ring coupling is always one-directional (the condensation is a DAG); consumer rings solve first and their solved net draws are written back into the producer rings' demand floors;
+5. **Adoption gate**: per-member material closure re-verification; on violation the fold is abandoned and the propagation plan stays in force.
+
+Boundary: net-losing cycles belong to the lossy working-capital model, conversion rings to conservation checks, catalyst cycles to the seed machinery — the ring solver only folds rings that net-grow per round, and the gates keep every family in its place.
+
+## 7. Performance structure (summary; data on the [performance page](Performance-en))
 
 - O(patterns + edges) demand propagation; shared DAG nodes replay once;
 - Plan memoization: repeated requests return in microseconds (after live-stock re-verification);
 - Two-layer fuzzy-family caching: sandbox family lists keyed by item, plus the VM's composed families (substitution group ∪ NBT family);
 - Solver fast path: long[] cascades + stock pre-read, BigInteger fallback on overflow.
 
-## 7. Tests drive the design
+## 8. Tests drive the design
 
 Every guard and fix was driven by differential testing: the Thunderbolt reference suite (13 families × 3 stock modes, with 1.21 concepts encoded as real 1.12 pattern shapes) sets the capability baseline, plus purpose-built regression cases. Real semantic gaps the differential testing exposed (catalyst seed self-satisfaction, exact slots swallowing substitution groups, stock snapshots missing families, stale bundles) are all pinned by regression tests. Details on the [testing page](Testing-en).
