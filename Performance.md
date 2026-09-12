@@ -18,17 +18,17 @@ Tests: 193 (OK)
 
 | Suite | Result |
 |---|---|
-| Lightning benchmark | 39/39 SUPPORTED, falsePositive=0, engineError=0, timeout=0, total 180.5 ms |
+| Lightning benchmark | 39/39 SUPPORTED, falsePositive=0, engineError=0, timeout=0, total 174.4 ms |
 | Boundary benchmark | 37/37 ok (feasible=36) |
 
 **Micro-benchmarks**
 
 ```
-[perf] case=fib24x1e9empty rounds=5 coldMedian=2.168ms coldMin=1.891ms hotMedian=0.901ms hotMin=0.605ms (150 hot samples)
-[perf] case=conversionRing cold=1.134ms hotMedian=0.493ms hotMin=0.391ms (25 hot samples)
-[perf] case=solverFib12Minimum cold=3.827ms hotMedian=3.638ms hotMin=3.363ms (15 hot samples)
-[perf] case=fib32x1e9 rounds=5 coldMedian=2.238ms coldMin=1.915ms hotMedian=0.932ms hotMin=0.710ms (100 hot samples)
-[perf] case=deadCycleGuard rounds=5 ringMedian=12.74us ringMin=10.01us chain24Median=33.00us chain24Min=17.39us (10000 samples each)
+[perf] case=fib24x1e9empty rounds=5 coldMedian=1.880ms coldMin=1.240ms hotMedian=0.771ms hotMin=0.628ms (150 hot samples)
+[perf] case=conversionRing cold=1.168ms hotMedian=0.455ms hotMin=0.416ms (25 hot samples)
+[perf] case=solverFib12Minimum cold=6.577ms hotMedian=3.789ms hotMin=3.381ms (15 hot samples)
+[perf] case=fib32x1e9 rounds=5 coldMedian=2.254ms coldMin=2.186ms hotMedian=0.932ms hotMin=0.831ms (100 hot samples)
+[perf] case=deadCycleGuard rounds=5 ringMedian=11.82us ringMin=5.67us chain24Median=31.09us chain24Min=14.19us (10000 samples each)
 ```
 <!-- ci-benchmarks:end -->
 
