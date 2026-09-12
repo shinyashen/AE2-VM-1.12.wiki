@@ -19,7 +19,7 @@ It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern byte
 
 1. Install **Minecraft 1.12.2** with the [Cleanroom](https://github.com/CleanroomMC/Cleanroom) loader (recommended); plain Forge also works, with [MixinBooter](https://www.curseforge.com/minecraft/mc-mods/mixin-booter) installed for mixin support
 2. Install [AE2 Unofficial Extended Life](https://www.curseforge.com/minecraft/mc-mods/ae2-extended-life) (compatible with every 1.12.2 build of AE2UEL)
-3. Download `ae2_vm_112-x.y.z.jar` from [Releases](https://github.com/shinyashen/AE2-VM-1.12/releases) into your `mods/` folder
+3. Download `ae2_vm_112-x.y.z.jar` from [Releases](https://github.com/shinyashen/AE2-VM-1.12/releases) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ae2-vm-legacy) into your `mods/` folder
 4. Done. The VM takes over crafting calculations automatically; the `proxyEnabled` config switch turns it off
 
 ## Documentation
