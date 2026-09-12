@@ -12,23 +12,23 @@
 ## 最新发版基准
 
 <!-- ci-benchmarks:start -->
-**v1.0.0** · 2026-09-11 · GitHub Actions runner (ubuntu-latest, JDK 25) — values are for cross-release trend comparison only
+**v1.0.0** · 2026-09-12 · GitHub Actions runner (ubuntu-latest, JDK 25) — values are for cross-release trend comparison only
 
 Tests: 193 (OK)
 
 | Suite | Result |
 |---|---|
-| Lightning benchmark | 39/39 SUPPORTED, falsePositive=0, engineError=0, timeout=0, total 185.4 ms |
+| Lightning benchmark | 39/39 SUPPORTED, falsePositive=0, engineError=0, timeout=0, total 149.2 ms |
 | Boundary benchmark | 37/37 ok (feasible=36) |
 
 **Micro-benchmarks**
 
 ```
-[perf] case=fib24x1e9empty rounds=5 coldMedian=1.903ms coldMin=1.877ms hotMedian=0.901ms hotMin=0.576ms (150 hot samples)
-[perf] case=conversionRing cold=1.413ms hotMedian=0.534ms hotMin=0.388ms (25 hot samples)
-[perf] case=solverFib12Minimum cold=4.809ms hotMedian=3.917ms hotMin=3.492ms (15 hot samples)
-[perf] case=fib32x1e9 rounds=5 coldMedian=1.983ms coldMin=1.847ms hotMedian=0.778ms hotMin=0.644ms (100 hot samples)
-[perf] case=deadCycleGuard rounds=5 ringMedian=9.81us ringMin=7.92us chain24Median=23.77us chain24Min=18.17us (10000 samples each)
+[perf] case=fib24x1e9empty rounds=5 coldMedian=2.089ms coldMin=1.948ms hotMedian=0.941ms hotMin=0.730ms (150 hot samples)
+[perf] case=conversionRing cold=1.252ms hotMedian=0.468ms hotMin=0.422ms (25 hot samples)
+[perf] case=solverFib12Minimum cold=4.338ms hotMedian=3.968ms hotMin=3.831ms (15 hot samples)
+[perf] case=fib32x1e9 rounds=5 coldMedian=2.051ms coldMin=1.941ms hotMedian=0.782ms hotMin=0.578ms (100 hot samples)
+[perf] case=deadCycleGuard rounds=5 ringMedian=14.02us ringMin=6.61us chain24Median=34.09us chain24Min=15.88us (10000 samples each)
 ```
 <!-- ci-benchmarks:end -->
 
