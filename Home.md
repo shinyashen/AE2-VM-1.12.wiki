@@ -2,7 +2,7 @@
 
 # AE2 VM 1.12
 
-**AE2 VM 1.12** 是 [AE2-VM](https://github.com/TaoLe-si/AE2-VM)(Tao 著,NeoForge 1.21.1)向 **Minecraft 1.12.2 / Cleanroom / AE2 Unofficial Extended Life v0.56.x** 的功能移植。
+**AE2 VM 1.12** 是 [AE2-VM](https://github.com/TaoLe-si/AE2-VM)(Tao 著,NeoForge 1.21.1)的**非官方 fork**移植版(与上游作者无隶属或背书关系),目标平台 **Minecraft 1.12.2 / Cleanroom / AE2 Unofficial Extended Life v0.56.x**。
 
 它把 AE2 原本的**递归合成树遍历**整体替换为"**样板预编译字节码 + 栈式虚拟机 + JIT Bundle 缓存**":合成请求不再是逐节点展开的递归树,而是一次虚拟机执行。对深度嵌套、指数递归的大型合成请求,这带来数量级的提速(上游基准:同类场景原版递归树约 90 秒 → VM 约 38 毫秒),同时彻底消除栈溢出风险。
 
