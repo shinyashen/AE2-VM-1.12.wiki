@@ -2,7 +2,7 @@
 
 # AE2 VM 1.12
 
-**AE2 VM 1.12** is an **unofficial fork** of [AE2-VM](https://github.com/TaoLe-si/AE2-VM) (by Tao, NeoForge 1.21.1), ported to **Minecraft 1.12.2 / Cleanroom / AE2 Unofficial Extended Life v0.56.x** — not affiliated with or endorsed by the upstream author.
+**AE2 VM 1.12** is an **unofficial fork** of [AE2-VM](https://github.com/TaoLe-si/AE2-VM) (by Tao, NeoForge 1.21.1), ported to **Minecraft 1.12.2 / Cleanroom / AE2 Unofficial Extended Life v0.56.x**.
 
 It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern bytecode + a stack-based virtual machine + a JIT bundle cache"**: a crafting request becomes one VM execution instead of an expanding recursion tree. For deeply nested, exponentially recursive crafting requests this means an order-of-magnitude speedup (upstream benchmark: ~90 seconds with the vanilla recursion tree → ~38 ms with the VM), and stack overflows are impossible by construction.
 
