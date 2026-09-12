@@ -35,10 +35,10 @@ Pure conversion rings (value merely moving between keys, never growing) are vali
 
 ### Amplifying crafting rings (net-growing loops)
 
-Mutual rings that net-grow per round (the gaia-spirit shape: `4 spirits → ingot`, `1 ingot → 12 spirits`, netting 8 spirits per round). Propagation alone only ever schedules the dissolve side of such a ring, and the CPU stalls on missing ingots. The ring solver folds it **algebraically**: pattern counts are solved to the material-minimal least fixed point and the whole ring collapses into a single gross-flow bundle (emissions inserted before extractions, in-ring turnover self-consistent), with the startup working capital disclosed separately and exactly. The whole family is covered:
+Mutual rings that net-grow per round (e.g. `4 spirits → ingot`, `1 ingot → 12 spirits`, netting 8 spirits per round — the family originates from a real modpack recipe, the Gaia Spirit loop, encountered in actual play). Propagation alone only ever schedules the dissolve side of such a ring, and the CPU stalls on missing ingots. The ring solver folds it **algebraically**: pattern counts are solved to the material-minimal least fixed point and the whole ring collapses into a single gross-flow bundle (emissions inserted before extractions, in-ring turnover self-consistent), with the startup working capital disclosed separately and exactly. The whole family is covered:
 
 - **Byproduct intermediates**: a ring routed through a key that only exists as a byproduct (the solver's T4 fallback brings the intermediate into the graph);
-- **External-fuel rings**: fuel keys (no producer inside the ring) are ordinary ingredient demand, shortfalls reported honestly;
+- **External-input rings**: inputs without a producer inside the ring are ordinary ingredient demand, shortfalls reported honestly;
 - **Byproduct-rooted orders**: ordering the byproduct directly sizes the request by the byproduct's own per-craft output and drives the whole ring;
 - **Coupled ring chains**: consumer rings solve first and their solved net draws write back into the supplier rings' floors, so suppliers size themselves on the amplified demand.
 

@@ -11,7 +11,7 @@ It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern byte
 - **Sub-second planning**: deep chains / Fibonacci-style exponential demand computed in milliseconds
 - **Correctness first**: all 39 reference-suite scenarios × 3 stock modes SUPPORTED — including the single FALSE_POSITIVE upstream carried since v1.9.6, now closed by the multi-pattern assignment solver
 - **Stock-aware**: existing inventory is consumed first, shortfalls are crafted; catalyst feedback loops, durability tools and conversion rings all get exact semantics
-- **Amplifying crafting rings**: gaia-style net-growing loops and their whole family (byproduct intermediates, external-fuel rings, byproduct-rooted orders, coupled ring chains) solved algebraically with exact counts and disclosed startup capital
+- **Amplifying crafting rings**: self-feeding loops that net-grow per round, plus their whole family (byproduct intermediates, external-input rings, byproduct-rooted orders, coupled ring chains) solved algebraically with exact counts and disclosed startup capital
 - **Compatible**: AE2FC fluid patterns, AE2CT display trees, third-party "scaled pattern" wrappers — plug and play
 - **Safe fallback**: anything the VM cannot handle falls back to the vanilla recursion tree; a config switch disables the proxy entirely
 

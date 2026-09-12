@@ -63,6 +63,15 @@ Net-amplifying mutual rings (the gaia-loop family) are scheduled by a dedicated 
 4. **Coupling**: cross-ring coupling is always one-directional (the condensation is a DAG); consumer rings solve first and their solved net draws are written back into the producer rings' demand floors;
 5. **Adoption gate**: per-member material closure re-verification; on violation the fold is abandoned and the propagation plan stays in force.
 
+**Boundedness and design parameters** (constants at the top of `RingSolver` — deliberate choices, not arbitrary):
+
+| Parameter | Value | Rationale |
+|---|---|---|
+| MAX_RING_SIZE | 64 | Member-count cap; beyond it the fold is abandoned in favor of the propagation plan. The Jacobian is O(n) per round and the seed probe O(n²) — the cap bounds worst-case solve cost, and real modpack rings are far smaller |
+| MAX_ITERATIONS | 64 | Jacobian round cap. Net-gaining rings converge geometrically (a few rounds); net-losing rings necessarily diverge within the cap → declined. Both outcomes are deterministic |
+| CRAFT_CAP | 10^12 | Per-pattern craft-count cap; beyond it the solve is treated as diverged and declined (a safety bound before long conversion) |
+| Seed probing | O(n²) | Every pattern serves once as a forced start × ready-first continuation — a deterministic approximation of the minimal startup capital, conservative by direction (it can only over-report missing, never under-report); no claim of optimality over all firing orders |
+
 Boundary: net-losing cycles belong to the lossy working-capital model, conversion rings to conservation checks, catalyst cycles to the seed machinery — the ring solver only folds rings that net-grow per round, and the gates keep every family in its place.
 
 ## 7. Performance structure (summary; data on the [performance page](Performance-en))
