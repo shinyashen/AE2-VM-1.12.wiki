@@ -46,9 +46,9 @@ Mutual rings that net-grow per round (e.g. `4 spirits → ingot`, `1 ingot → 1
 
 Net-losing cycles, pure conversion rings and catalyst loops are **not** the ring solver's job — they are handled with exact semantics by the lossy working-capital model, the conversion conservation check and the catalyst seed machinery respectively; the gates keep every family in its place.
 
-### Durability tools
+### Durability tools (removed)
 
-`amount × ceil(times / uses)` computes tool counts in closed form (a 100-use tool lighting 10,000 fires needs 100 tools — not 10,000, and never 99). Three detection paths (container items, damage deltas, NBT transfer) cover how different mods encode returned inputs.
+The upstream `amount × ceil(times / uses)` amortization cannot hold on 1.12: the AE2UEL CPU extracts processing inputs by exact key and never re-consumes the worn return, so amortized plans stall mid-job after burning the charged tools. Since 1.1.1 a durability-tool input is charged as an ordinary gross input (one fresh tool per firing), with the worn return riding along as an inert by-product; the returned-input detection logic remains, feeding catalyst seeds and ring analysis. See [Differences & Roadmap](Differences-and-Roadmap-en).
 
 ## Correctness guards
 

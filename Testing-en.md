@@ -2,26 +2,26 @@
 
 # Testing
 
-**209 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
+**262 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
 
 ## Methodology: differential testing
 
 Correctness is not asserted by eyeballing — it is **checked line-by-line against upstream semantics**:
 
-1. **The reference suite sets the capability face**: TB-ThirdParty's Thunderbolt reference suite (13 scenario families × 3 stock modes MISSING/MINIMUM/UNBOUNDED) is the baseline. 1.21 concepts are encoded as real 1.12 pattern shapes: catalysts (`returned`) → equal same-key by-products; durability (`finiteUse`) → a damageable tool with maxDamage = uses plus a damage+1 by-product; reusable host stock (`returnedFrom`) → slot substitute variants plus the host pool merged into network stock.
+1. **The reference suite sets the capability face**: TB-ThirdParty's Thunderbolt reference suite (13 scenario families × 3 stock modes MISSING/MINIMUM/UNBOUNDED) is the baseline. 1.21 concepts are encoded as real 1.12 pattern shapes: catalysts (`returned`) → equal same-key by-products; the durability (`finiteUse`) family was removed along with the amortization (see [Differences & Roadmap](Differences-and-Roadmap-en)); reusable host stock (`returnedFrom`) → slot substitute variants plus the host pool merged into network stock.
 2. **Every portable upstream test family is ported** — assertions matched to source semantics, not just shape.
 3. **Exposure becomes a pin**: every engine semantic gap the differential testing uncovered was fixed *and* turned into a regression test.
 
 ## Capability conclusion
 
-**39/39 SUPPORTED — including the zero-missing closure of upstream's only FALSE_POSITIVE (carried since v1.9.6) — plus 37/37 boundary feasibility assertions**, zero flakiness across repeated fresh JVM runs.
+**37/37 SUPPORTED — including the zero-missing closure of upstream's only FALSE_POSITIVE (carried since v1.9.6) — plus 38/38 boundary feasibility assertions**, zero flakiness across repeated fresh JVM runs.
 
 ## Test families
 
 | Family | Cases | Coverage |
 |---|---|---|
-| VmSemanticsTest / VmSemantics2Test | 15 | marker seeds, amplifier net-gain correction (seedless reports exactly 1), catalyst working-capital, durability closed form (no-tool infeasible), durability chains, sub-item stock awareness, conversion ring conservation, shortfall reporting, 11-level Fibonacci, JIT cross-request reuse, self-growth pruning, amount-1 boundary, FUZZY_SLOT, processing default fuzzy |
-| Capability suites (Reference + Boundary) | 39 + 37 | 13 families × 3 stock modes all SUPPORTED; amount boundaries, fuzzy primary output × white/grey/no-variant stock, mid-chain stock at depth 10/20, craftable fluid partial stock |
+| VmSemanticsTest / VmSemantics2Test | 13 | marker seeds, amplifier net-gain correction (seedless reports exactly 1), catalyst working-capital, sub-item stock awareness, conversion ring conservation, shortfall reporting, 11-level Fibonacci, JIT cross-request reuse, self-growth pruning, amount-1 boundary, FUZZY_SLOT, processing default fuzzy (the durability closed-form tests were removed with the amortization) |
+| Capability suites (Reference + Boundary) | 37 + 38 | all reference-suite scenarios SUPPORTED (the durability family was removed); amount boundaries, fuzzy primary output × white/grey/no-variant stock, mid-chain stock at depth 10/20, craftable fluid partial stock |
 | CrossRequestCacheTest | 11 | cross-request determinism matrix (same request / shortfall branch / multi-step stock drain / amount change / deep chain / diamond / dual-VM isolation / cold-hot equivalence / empty-stock recapture / 24-level 10^9 chain craftables never missing) |
 | Recursion & rings | 15 | RecursionReference 6 + CatalystFeedbackLoop 6 (lossy reports exactly 2) + conversion ring, self-growth |
 | Fuzzy family | 13 | v1.10.5 exact-slot vs substitute-slot demand separation, substitution group registration semantics, craftable sub-item with partial stock still schedules, NBT variants in usedItems |

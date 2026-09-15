@@ -2,26 +2,26 @@
 
 # 测试
 
-**209 项测试全绿**(`gradlew build` 内置 JUnit5,测试源集以 JDK 17 工具链编译,不进发布 jar)。本页讲测试怎么组织、为什么这么组织。
+**262 项测试全绿**(`gradlew build` 内置 JUnit5,测试源集以 JDK 17 工具链编译,不进发布 jar)。本页讲测试怎么组织、为什么这么组织。
 
 ## 方法论:对拍
 
 移植的正确性不靠"看起来对",靠**与上游语义逐条对拍**:
 
-1. **参考套件驱动能力面**:TB-ThirdParty 的 Thunderbolt 参考套件(13 族场景 × 3 库存模式 MISSING/MINIMUM/UNBOUNDED)是能力面基准。1.21 概念按真实 1.12 样板形状翻译:催化剂(`returned`)→ 等量同键副产物;耐久(`finiteUse`)→ maxDamage=uses 的可损伤工具 + 损伤 +1 副产物;宿主复用库存(`returnedFrom`)→ 槽位替换变体 + 宿主池并入库存。
+1. **参考套件驱动能力面**:TB-ThirdParty 的 Thunderbolt 参考套件(13 族场景 × 3 库存模式 MISSING/MINIMUM/UNBOUNDED)是能力面基准。1.21 概念按真实 1.12 样板形状翻译:催化剂(`returned`)→ 等量同键副产物;耐久(`finiteUse`)族已随耐久摊销移除(见[差异与路线](Differences-and-Roadmap));宿主复用库存(`returnedFrom`)→ 槽位替换变体 + 宿主池并入库存。
 2. **上游可移植测试族全部落地**:断言与源语义逐条对拍,不是形似而是神似。
 3. **暴露即钉死**:对拍暴露的每个引擎语义缺口,修复后都转化为回归测试,防止退化。
 
 ## 能力面结论
 
-**39/39 全 SUPPORTED(含上游自 v1.9.6 起唯一遗留 FALSE_POSITIVE 的零缺口关闭)+ 边界 37/37 feasible 断言**,连续多次全新 JVM 运行零波动。
+**37/37 全 SUPPORTED(含上游自 v1.9.6 起唯一遗留 FALSE_POSITIVE 的零缺口关闭)+ 边界 38/38 feasible 断言**,连续多次全新 JVM 运行零波动。
 
 ## 测试族清单
 
 | 测试族 | 例数 | 覆盖 |
 |---|---|---|
-| VmSemanticsTest / VmSemantics2Test | 15 | 标志物种子、放大器净增修正(无种子恰报缺 1)、催化剂 working-capital、耐久闭式(无工具不可行)、耐久链、子项库存感知、换算环守恒、短缺报量、11 级斐波那契、JIT 跨请求复用、自增长剪枝、数量 1 边界、FUZZY_SLOT、处理配方默认模糊 |
-| 能力总闸套件(Reference + Boundary) | 39 + 37 | 13 族 × 3 库存模式全 SUPPORTED;数量边界、模糊主产物 × 白/灰/无变体库存、深链中段库存、可合成流体部分库存 |
+| VmSemanticsTest / VmSemantics2Test | 13 | 标志物种子、放大器净增修正(无种子恰报缺 1)、催化剂 working-capital、子项库存感知、换算环守恒、短缺报量、11 级斐波那契、JIT 跨请求复用、自增长剪枝、数量 1 边界、FUZZY_SLOT、处理配方默认模糊(耐久闭式测试已随摊销移除) |
+| 能力总闸套件(Reference + Boundary) | 37 + 38 | 参考套件场景全 SUPPORTED(耐久族已移除);数量边界、模糊主产物 × 白/灰/无变体库存、深链中段库存、可合成流体部分库存 |
 | CrossRequestCacheTest | 11 | 同 VM 跨请求确定性矩阵(相同请求/缺额分支/多步库存消耗/数量变化/深链/菱形/双 VM 隔离/冷热等价/空库存重捕/24 级 10^9 深链可合成项绝不报缺) |
 | 递归与环族 | 15 | RecursionReference 6 + CatalystFeedbackLoop 6(lossy 恰报缺 2)+ 换算环、自增长 |
 | 模糊族 | 13 | v1.10.5 精确槽 vs 替换槽需求分离、替换组注册语义、可合成子项部分库存仍排程、NBT 变体 usedItems |

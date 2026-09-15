@@ -19,7 +19,7 @@ Each pattern compiles into a straight-line bytecode program:
 - **Output & record**: output key into the constant pool, DUP + RecordPattern binds the pattern reference (half of the bundle key);
 - **Input rows**: each condensed input compiles to "extract stock → multiply craft count → sub-pattern call / missing report";
 - **Substitute slots**: replaceable inputs compile to a FUZZY_SLOT marker plus per-variant EXTRACTs; execution picks among variants by live stock;
-- **Catalyst / durability**: inputs that come back are detected once (return amount = Long.MAX_VALUE → CATALYST_SEED; finite → DURABILITY_TOOL);
+- **Catalyst / durability**: inputs that come back are detected once (return amount = Long.MAX_VALUE → CATALYST_SEED; a finite return compiles to an ordinary gross input on 1.12 — the AE2UEL CPU cannot re-consume worn returns, see [Differences & Roadmap](Differences-and-Roadmap-en));
 - **Fluid normalization**: AE2FC packet-form inputs normalize to drop-form keys, ordinary items are size-normalized; fluid keys keep their mB amount (sub-pattern queries depend on it);
 - **Batch pre-compilation**: new patterns compile immediately on grid recalculation (mixin hook), so the first request never pays compile cost.
 
