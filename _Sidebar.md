@@ -5,6 +5,12 @@
 - [架构与设计 / Architecture](Architecture) · [EN](Architecture-en)
 - [多样板分配求解器 / MultiPatternSolver](MultiPatternSolver) · [EN](MultiPatternSolver-en)
 
+## 诊断
+
+- [诊断追踪与重放 / Diagnostics](Diagnostics) · [EN](Diagnostics-en)
+- [CPU 模拟判定 / Simulation](Diagnostics-Simulation) · [EN](Diagnostics-Simulation-en)
+- [取证与报障 / Report](Diagnostics-Report) · [EN](Diagnostics-Report-en)
+
 ## 数据与验证
 
 - [性能 / Performance](Performance) · [EN](Performance-en)
