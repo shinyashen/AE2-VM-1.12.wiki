@@ -35,7 +35,7 @@ Pure conversion rings (value merely moving between keys, never growing) are vali
 
 ### Amplifying crafting rings (net-growing loops)
 
-> **⚠ Since 1.1.1 the capability described in this section is disabled by default**: live-server triage found that in some modpacks, ordering an item whose crafting path contains ring products can stall the crafting CPU (see GAP-4b in the roadmap). The code is kept behind a code-level gate; once the issue is root-caused and fixed, the family returns behind a proper config toggle. The text below describes the target behaviour of the finished feature.
+> **⚠ Since 1.2.0 the capability described in this section is disabled by default**: live-server triage found that in some modpacks, ordering an item whose crafting path contains ring products can stall the crafting CPU (see GAP-4b in the roadmap). The code is kept behind a code-level gate; once the issue is root-caused and fixed, the family returns behind a proper config toggle. The text below describes the target behaviour of the finished feature.
 
 Mutual rings that net-grow per round (e.g. `4 spirits → ingot`, `1 ingot → 12 spirits`, netting 8 spirits per round — the family originates from a real modpack recipe, the Gaia Spirit loop, encountered in actual play). Propagation alone only ever schedules the dissolve side of such a ring, and the CPU stalls on missing ingots. The ring solver folds it **algebraically**: pattern counts are solved to the material-minimal least fixed point and the whole ring collapses into a single gross-flow bundle (emissions inserted before extractions, in-ring turnover self-consistent), with the startup working capital disclosed separately and exactly. The whole family is covered:
 
@@ -48,7 +48,7 @@ Net-losing cycles, pure conversion rings and catalyst loops are **not** the ring
 
 ### Durability tools (removed)
 
-The upstream `amount × ceil(times / uses)` amortization cannot hold on 1.12: the AE2UEL CPU extracts processing inputs by exact key and never re-consumes the worn return, so amortized plans stall mid-job after burning the charged tools. Since 1.1.1 a durability-tool input is charged as an ordinary gross input (one fresh tool per firing), with the worn return riding along as an inert by-product; the returned-input detection logic remains, feeding catalyst seeds and ring analysis. See [Differences & Roadmap](Differences-and-Roadmap-en).
+The upstream `amount × ceil(times / uses)` amortization cannot hold on 1.12: the AE2UEL CPU extracts processing inputs by exact key and never re-consumes the worn return, so amortized plans stall mid-job after burning the charged tools. Since 1.2.0 a durability-tool input is charged as an ordinary gross input (one fresh tool per firing), with the worn return riding along as an inert by-product; the returned-input detection logic remains, feeding catalyst seeds and ring analysis. See [Differences & Roadmap](Differences-and-Roadmap-en).
 
 ## Correctness guards
 
