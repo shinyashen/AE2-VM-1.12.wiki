@@ -1,4 +1,4 @@
-[中文](Diagnostics-Simulation)
+[中文](Diagnostics-Simulation) | English
 
 # CPU simulation verdicts
 

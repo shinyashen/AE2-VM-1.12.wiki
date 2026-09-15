@@ -1,4 +1,4 @@
-[中文](Diagnostics)
+[中文](Diagnostics) | English
 
 # Diagnostics: trace, replay & simulation
 

@@ -1,4 +1,4 @@
-[English](Diagnostics-Report-en)
+[中文](Diagnostics-Report) | [English](Diagnostics-Report-en)
 
 # 取证与报障
 

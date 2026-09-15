@@ -1,4 +1,4 @@
-[中文](Diagnostics-Report)
+[中文](Diagnostics-Report) | English
 
 # Filing a diagnostic report
 
