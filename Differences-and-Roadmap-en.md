@@ -24,6 +24,7 @@
 | GAP-2 | Fuzzy slot with no exact-variant stock but craftable substitute variants reported missing | resolver T2.5: after T1 fails, walk the fuzzy group for a craftable substitute variant and return its pattern |
 | GAP-3 | Stale caches after pattern-set changes produced wrong plans | Version gating (PATTERN_SET_VERSION + grid identity fingerprint) plus CALL-slot execution-time validation (root excluded) as double insurance |
 | GAP-4 | Net-amplifying mutual rings (the gaia family) scheduled dissolve-only, stalling the CPU on missing inputs | The ring solver: algebraic folding + a two-pass gate + the material-closure adoption gate; family coverage includes byproduct intermediates, external inputs, byproduct-rooted orders and coupled rings (see [Features](Features-en#amplifying-crafting-rings-net-growing-loops)) |
+| GAP-4b | The ring family stalled downstream crafting CPUs on some modpacks (reproduced even with ample spirits; never locally) | **Root-caused and fixed in 1.2.0**: the faithful CPU simulator proved the old net-form plans ship no startup inventory (the delivery was stock-spared and ring-member draws netted against the ring's own production → t=0 deadlock). The solver now targets a CRAFTED delivery and bills every member's net draw plus priming floors; idle folds bill their out-of-ring draw. Every scenario completes on the simulator. **Returns in 1.2.0 behind the `ringSolverEnabled` config (off by default, experimental)** — see [Features](Features-en#amplifying-crafting-rings-net-growing-loops) |
 
 ## Future plans
 
