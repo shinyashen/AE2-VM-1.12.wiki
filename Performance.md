@@ -32,6 +32,24 @@ Tests: 209 (OK)
 ```
 <!-- ci-benchmarks:end -->
 
+## 参考数据(2026-09-17,手工测量,Windows 构建机 / JDK 25,feature/trace-replay @ 1a96dab)
+
+忠实 CPU 副本改为**步内批量点火**(判定逐位等价,见 1.2.0 CHANGELOG)后的闪电套件 36 例实测:
+
+```
+全套件合计 173–194 ms(三次强制重跑;每例带判定门副本 + 任务序构造 + 全部样板冷编译)
+裁定:36/36 干净判定 —— supported=34, falsePositive=2(fuzzy 已裁定项), engineError=0, timeout=0
+对照:v1.1.0 同机基线 195.6 ms/39 例(无判定门);判定门上线后批量点火前 3303–3455 ms
+```
+
+要点:
+
+- **single-dag/fibonacci 三例**(深度 32,每例计划合成总数 3,524,577):批量点火前 1036–1119 ms(判定门逐火副本占 92%+),点火后 **8.1 / 11.9 / 8.2 ms**——副本从 O(合成总数) 降到 O(任务×步),3.5M 次合成的重放 ~0.1 ms;
+- 其余 33 例 ±2 ms 内不变(判定门/自检在小型计划上的固定价格;多例快于 v1.1.0);
+- 首例 single-dag/dispersed/missing ~56 ms 为 JVM 类加载预热,一次性;
+- 微基准(VM 计算路径,不经过副本)与历史值同带:hotMedian fib24×10^9 空库存 0.75 ms、solverFib12 全管线 3.5 ms;
+- 2 个 ENGINE_TIMEOUT/NON_COOPERATIVE 状态随之消失——36 例全部被判定门干净裁定。
+
 ## 参考数据(2026-09-11,手工测量,Windows 构建机 / JDK 25,master @ 0b06429~0beec0e)
 
 ```

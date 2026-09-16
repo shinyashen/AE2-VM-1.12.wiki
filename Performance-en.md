@@ -32,6 +32,26 @@ Tests: 209 (OK)
 ```
 <!-- ci-benchmarks:end -->
 
+## Reference data (2026-09-17, manual runs, Windows build machine / JDK 25, feature/trace-replay @ 1a96dab)
+
+The lightning suite (36 cases) after the faithful CPU replica switched to **per-pass batched firing** (verdict-identical, see the 1.2.0 changelog):
+
+```
+Suite total 173–194 ms (three forced reruns; every case includes the faithful-runtime
+gate, task-order construction and a cold compile of all its patterns)
+Adjudication: 36/36 clean — supported=34, falsePositive=2 (adjudicated fuzzy), engineError=0, timeout=0
+Compare: v1.1.0 same-machine baseline 195.6 ms / 39 cases (no gate at all); 3303–3455 ms
+after the gate landed but before batching
+```
+
+Highlights:
+
+- **The three single-dag/fibonacci cases** (depth 32, 3,524,577 planned crafts each): 1036–1119 ms before batching (the gate's per-craft replica was 92%+ of it), **8.1 / 11.9 / 8.2 ms** after — the replica dropped from O(total crafts) to O(tasks x passes), replaying 3.5M crafts in ~0.1 ms;
+- The other 33 cases are within ±2 ms (the gate/self-check's fixed price on small plans; several are faster than v1.1.0);
+- The first-executed case (single-dag/dispersed/missing, ~56 ms) is one-off JVM class-load warmup;
+- Micro-benchmarks (VM calc path, never touches the replica) sit in the historical band: hotMedian fib24x1e9empty 0.75 ms, solverFib12 full pipeline 3.5 ms;
+- The two ENGINE_TIMEOUT / NON_COOPERATIVE statuses are gone — all 36 cases now adjudicate cleanly.
+
 ## Reference data (2026-09-11, manual runs, Windows build machine / JDK 25, master @ 0b06429~0beec0e)
 
 ```
