@@ -38,7 +38,7 @@ Tests: 209 (OK)
 
 ```
 全套件合计 173–194 ms(三次强制重跑;每例带判定门副本 + 任务序构造 + 全部样板冷编译)
-裁定:36/36 干净判定 —— supported=34, falsePositive=2(fuzzy 已裁定项), engineError=0, timeout=0
+裁定:36/36 干净判定 —— supported=36, falsePositive=0, engineError=0, timeout=0(初测 supported=34+2 项宿主变体路由 FALSE_POSITIVE,已按 1.12 真实形状修复:宿主复用工具翻译为通配耐久合成配方,详见 Architecture 第 3 节)
 对照:v1.1.0 同机基线 195.6 ms/39 例(无判定门);判定门上线后批量点火前 3303–3455 ms
 ```
 

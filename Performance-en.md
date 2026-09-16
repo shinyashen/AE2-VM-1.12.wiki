@@ -39,7 +39,7 @@ The lightning suite (36 cases) after the faithful CPU replica switched to **per-
 ```
 Suite total 173–194 ms (three forced reruns; every case includes the faithful-runtime
 gate, task-order construction and a cold compile of all its patterns)
-Adjudication: 36/36 clean — supported=34, falsePositive=2 (adjudicated fuzzy), engineError=0, timeout=0
+Adjudication: 36/36 clean — supported=36, falsePositive=0, engineError=0, timeout=0 (initial run: 34 + 2 host-variant-route FALSE_POSITIVEs, since fixed by translating the fixture into its real 1.12 shape — a wildcard-durability crafting pattern; see Architecture §3)
 Compare: v1.1.0 same-machine baseline 195.6 ms / 39 cases (no gate at all); 3303–3455 ms
 after the gate landed but before batching
 ```
