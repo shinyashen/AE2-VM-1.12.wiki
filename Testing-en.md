@@ -2,7 +2,7 @@
 
 # Testing
 
-**257 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
+**259 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
 
 ## Methodology: differential testing
 

@@ -30,7 +30,7 @@ The full reporting walkthrough lives in [Filing a report](Diagnostics-Report-en)
 
 ## Where trace files live
 
-- Traces live under **`aevm/traces/`** (gzip JSON: version metadata + event hash chain + embedded sub-pattern bytecode) — on the client under `.minecraft/aevm/traces/`, on the server under the server directory's `aevm/traces/`;
+- Traces live under **`aevm/traces/`** (gzip JSON: version metadata + event hash chain + embedded sub-pattern bytecode + multi-pattern repair attribution (REPAIR_CHOICE)) — on the client under `.minecraft/aevm/traces/`, on the server under the server directory's `aevm/traces/`;
 - The token vault sits next to them in `aevm/vault.json` and never leaves the server;
 - Retention is lazily enforced by two caps: `traceRetentionCount` (default 20) + `traceRetentionMaxBytes` (default 100 MiB); the oldest files go first.
 

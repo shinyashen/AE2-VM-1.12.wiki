@@ -30,7 +30,7 @@
 
 ## 轨迹文件在哪
 
-- 轨迹统一存放于 **`aevm/traces/`**（gzip JSON：版本元数据 + 事件哈希链 + 内嵌子样板字节码）——客户端在 `.minecraft/aevm/traces/`，服务器在服务端目录的 `aevm/traces/`；
+- 轨迹统一存放于 **`aevm/traces/`**（gzip JSON：版本元数据 + 事件哈希链 + 内嵌子样板字节码 + 多样板选择归因（REPAIR_CHOICE））——客户端在 `.minecraft/aevm/traces/`，服务器在服务端目录的 `aevm/traces/`；
 - token 映射表（vault）在同级的 `aevm/vault.json`，永不上传；
 - 留存双上限惰性清理：`traceRetentionCount`（默认 20 条）+ `traceRetentionMaxBytes`（默认 100 MiB），超限删最旧。
 

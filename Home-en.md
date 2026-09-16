@@ -30,7 +30,7 @@ It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern byte
 | [Architecture](Architecture-en) | Root-node replacement, VM bytecode, JIT cache, guard system |
 | [Multi-pattern solver](MultiPatternSolver-en) | The assignment solver that closed upstream's open problem |
 | [Performance](Performance-en) | Benchmark methodology, optimization history, per-release data |
-| [Testing](Testing-en) | How 257 tests are organized; the differential-testing methodology |
+| [Testing](Testing-en) | How 259 tests are organized; the differential-testing methodology |
 | [Differences & roadmap](Differences-and-Roadmap-en) | Deliberate deviations from upstream, unported items, gap status |
 
 ## Credits
