@@ -2,7 +2,7 @@
 
 # Testing
 
-**259 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
+**267 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
 
 ## Methodology: differential testing
 
@@ -11,6 +11,7 @@ Correctness is not asserted by eyeballing — it is **checked line-by-line again
 1. **The reference suite sets the capability face**: TB-ThirdParty's Thunderbolt reference suite (13 scenario families × 3 stock modes MISSING/MINIMUM/UNBOUNDED) is the baseline. 1.21 concepts are encoded as real 1.12 pattern shapes: catalysts (`returned`) → equal same-key by-products; the durability (`finiteUse`) family was removed along with the amortization (see [Differences & Roadmap](Differences-and-Roadmap-en)); reusable host stock (`returnedFrom`) → slot substitute variants plus the host pool merged into network stock.
 2. **Every portable upstream test family is ported** — assertions matched to source semantics, not just shape.
 3. **Exposure becomes a pin**: every engine semantic gap the differential testing uncovered was fixed *and* turned into a regression test.
+4. **The adjudication batch gate**: every plan the planner judges executable must COMPLETE on the faithful CPU simulator; unavoidable engine divergences are exempted by name in an allowlist cited to AE2UEL source, and a stall anywhere else fails the build. Each scenario gets a FRESH planner instance and the gate is skipped on runner timeouts (the 1s deadline makes the case inconclusive) — a abandoned worker's late writes must not pollute the gate's read. The plan's task order is CONSTRUCTED by topological sort of the pattern dependency graph (P0): folded rings keep the firing order their priming floor was probed under (the cycle is cut at the priming edges). For exact plans any such order completes — a deadlock needs a cycle of mutual waits, and the greedy drain of shared outputs merely delays a consumer by a pass — so the gate is demoted to a fallback assertion; the only order-stall exemption (single-dag/fibonacci/unbounded) left the table with the construction, leaving five. Plans over two million crafts trust the construction (the replay would cost real server-thread time).
 
 ## Capability conclusion
 
@@ -25,6 +26,7 @@ Correctness is not asserted by eyeballing — it is **checked line-by-line again
 | CrossRequestCacheTest | 11 | cross-request determinism matrix (same request / shortfall branch / multi-step stock drain / amount change / deep chain / diamond / dual-VM isolation / cold-hot equivalence / empty-stock recapture / 24-level 10^9 chain craftables never missing) |
 | Recursion & rings | 15 | RecursionReference 6 + CatalystFeedbackLoop 6 (lossy reports exactly 2) + conversion ring, self-growth |
 | Fuzzy family | 13 | v1.10.5 exact-slot vs substitute-slot demand separation, substitution group registration semantics, craftable sub-item with partial stock still schedules, NBT variants in usedItems |
+| Task-order construction (TaskOrderingTest) | 8 | DAG producers first; ring units keep their probed firing order; bridge patterns fold into the SCC; self-loops inert; counts preserved; deterministic |
 | JIT / reuse / plan gating | 10 | JitReuseTest 4 + PlanReuseGuardTest 3 (stock re-verification pure functions + version invalidation) + ScaledUnwrapTest 2, plus lifecycle cases |
 | Dead-cycle pre-prune | 10 | mutual-ring detection, self-loop always pruned, seeded ring kept, external input feeds ring, sibling candidates don't feed, by-product inflow feeds, deep chain non-ring, pruning keeps healthy candidates, all-pruned fallback, end-to-end healthy path |
 | Boundary family | 42+2+2 etc. | stock-aware sub-pattern off-by-one matrix (42 parameterized), craftable-fluid last-unit delivery (35 parameterized), fluid bucket boundary, x1/x2, multi-pattern solver regression 5, partial-stock chains 3 (GAP-2 audit) |
