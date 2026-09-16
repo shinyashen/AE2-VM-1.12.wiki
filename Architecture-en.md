@@ -30,6 +30,17 @@ Each pattern compiles into a straight-line bytecode program:
 - **Fast paths**: the integer-heavy paths run on longs (0–1023 pre-allocation, powers of two, `Math.addExact/multiplyExact`) and fall back to BigInteger only on overflow — BigInteger semantics at long speed;
 - **Stock-aware splitting**: every key consumes stock first and crafts the shortfall; exact and fuzzy slots split independently.
 
+### Why a BigInteger stack? (answering a recurring question)
+
+The remark that the BigInteger stack "only adds memory overhead" deserves a straight answer. The cost is real — so here is its actual size, followed by what it buys:
+
+- **The cost, measured**: values 0–1023 hit a pre-allocated cache (zero allocation); values ≥ 1024 push a short-lived ~40-byte object that dies in the first GC round; the stack itself is 512 references (4 KB) per VM instance. Every plan-level counter (used/missing/emitted, pattern times, all AE2 stock reads and writes) is a primitive long — BigInteger exists only on the evaluation stack and in the algebra layer. The heaviest fixture (fib32 × 10^9) plans at a 0.44 ms hot median, so boxing is not a measurable bottleneck;
+- **What it buys, first: overflow becomes visible instead of silently swallowed**. Fixed-width wraparound is silent — native AE2's crafting-tree nodes do plain long multiplication (entirely adequate at their intended scale), but on extreme inputs the wraparound raises no error and produces plausible-looking negative or corrupted counts. VM arithmetic only falls back to BigInteger on overflow, so any input yields either an exact plan or an honest disclosure — never a plausible-looking wrong number;
+- **Second: the ring algebra needs exact rationals**. Conversion-ring conservation checks use fractional ratios, and the amplifying-ring least fixed point requires elimination with division — these have no safe spelling over longs, and naive long fractions overflow on intermediate products even when inputs and outputs are small;
+- **Third: requests beyond long have defined semantics**. Amounts above Long.MAX_VALUE are delivered in Long.MAX_VALUE batches with the remainder carried through the batch-remainder channel, and astronomical byte costs are accounted in double — defined splitting and disclosure, not undefined behaviour;
+- **A fair concession**: 1.12 storage counts are longs (AE2 drives store long), so a count beyond long never needs to be executed. BigInteger represents exactly that accounting precision — computing it accurately in order to split, disclose a shortfall, or refuse, not treating it as an executable quantity. The execution path (counters, plans) stays long end to end, which is this division of labour made explicit;
+- **Alternatives considered and rejected**: pure long + saturation (the ring algebra still needs exact rationals, and batch splitting disappears), 128-bit fixed point (no JDK support, and still no division or fractions), double (inexact past 2^53, already distorted at 10^15). Conclusion: keep the current design.
+
 ## 4. The JIT bundle: capture once, replay forever
 
 A bundle is a real execution trace captured at "1 craft" scale; any later demand of n crafts replays it scaled by n, O(1). Three design keys:
