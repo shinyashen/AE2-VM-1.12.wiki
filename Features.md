@@ -1,4 +1,4 @@
-[中文](Features) | [English](Features-en)
+[English](Features-en) | 中文
 
 # 功能明细
 

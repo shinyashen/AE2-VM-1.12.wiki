@@ -1,4 +1,4 @@
-[中文](Differences-and-Roadmap) | [English](Differences-and-Roadmap-en)
+[English](Differences-and-Roadmap-en) | 中文
 
 # 差异与路线
 

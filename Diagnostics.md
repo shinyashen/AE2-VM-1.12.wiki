@@ -1,4 +1,4 @@
-[中文](Diagnostics) | [English](Diagnostics-en)
+[English](Diagnostics-en) | 中文
 
 # 诊断追踪与重放
 

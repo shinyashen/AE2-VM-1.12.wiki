@@ -1,4 +1,4 @@
-[中文](Architecture) | [English](Architecture-en)
+[English](Architecture-en) | 中文
 
 # 架构与设计
 

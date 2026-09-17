@@ -1,4 +1,4 @@
-[中文](Performance) | [English](Performance-en)
+[English](Performance-en) | 中文
 
 # 性能
 

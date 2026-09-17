@@ -1,4 +1,4 @@
-[中文](Testing) | [English](Testing-en)
+[English](Testing-en) | 中文
 
 # 测试
 

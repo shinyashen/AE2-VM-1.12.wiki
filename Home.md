@@ -1,4 +1,4 @@
-[中文](Home) | [English](Home-en)
+[English](Home-en) | 中文
 
 # AE2 VM 1.12
 

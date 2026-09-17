@@ -1,4 +1,4 @@
-[中文](MultiPatternSolver) | [English](MultiPatternSolver-en)
+[English](MultiPatternSolver-en) | 中文
 
 # 多样板分配求解器(PatternChoiceRepair)
 

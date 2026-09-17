@@ -1,4 +1,4 @@
-[中文](Diagnostics-Simulation) | [English](Diagnostics-Simulation-en)
+[English](Diagnostics-Simulation-en) | 中文
 
 # CPU 模拟判定
 
