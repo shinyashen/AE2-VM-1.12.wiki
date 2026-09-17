@@ -94,4 +94,4 @@ Boundary: net-losing cycles belong to the lossy working-capital model, conversio
 
 ## 8. Tests drive the design
 
-Every guard and fix was driven by differential testing: the Thunderbolt reference suite (13 families × 3 stock modes, with 1.21 concepts encoded as real 1.12 pattern shapes) sets the capability baseline, plus purpose-built regression cases. Real semantic gaps the differential testing exposed (catalyst seed self-satisfaction, exact slots swallowing substitution groups, stock snapshots missing families, stale bundles) are all pinned by regression tests. Details on the [testing page](Testing-en).
+Every guard and fix was driven by differential testing: the Thunderbolt reference suite (12 families × 3 stock modes, with 1.21 concepts encoded as real 1.12 pattern shapes) sets the capability baseline, plus purpose-built regression cases. Real semantic gaps the differential testing exposed (catalyst seed self-satisfaction, exact slots swallowing substitution groups, stock snapshots missing families, stale bundles) are all pinned by regression tests. Details on the [testing page](Testing-en).

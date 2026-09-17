@@ -2,20 +2,20 @@
 
 # Testing
 
-**267 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
+**268 tests, all green** (JUnit5 wired into `gradlew build`; the test sourceset compiles on a JDK 17 toolchain and never ships in the jar). This page explains how the suite is organized and why.
 
 ## Methodology: differential testing
 
 Correctness is not asserted by eyeballing — it is **checked line-by-line against upstream semantics**:
 
-1. **The reference suite sets the capability face**: TB-ThirdParty's Thunderbolt reference suite (13 scenario families × 3 stock modes MISSING/MINIMUM/UNBOUNDED) is the baseline. 1.21 concepts are encoded as real 1.12 pattern shapes: catalysts (`returned`) → equal same-key by-products; the durability (`finiteUse`) family was removed along with the amortization (see [Differences & Roadmap](Differences-and-Roadmap-en)); reusable host stock (`returnedFrom`) → slot substitute variants plus the host pool merged into network stock.
+1. **The reference suite sets the capability face**: TB-ThirdParty's Thunderbolt reference suite (12 scenario families × 3 stock modes MISSING/MINIMUM/UNBOUNDED) is the baseline. 1.21 concepts are encoded as real 1.12 pattern shapes: catalysts (`returned`) → equal same-key by-products; the durability (`finiteUse`) family was removed along with the amortization (see [Differences & Roadmap](Differences-and-Roadmap-en)); reusable host stock (`returnedFrom`) → slot substitute variants plus the host pool merged into network stock.
 2. **Every portable upstream test family is ported** — assertions matched to source semantics, not just shape.
 3. **Exposure becomes a pin**: every engine semantic gap the differential testing uncovered was fixed *and* turned into a regression test.
 4. **The adjudication batch gate**: every plan the planner judges executable must COMPLETE on the faithful CPU simulator; unavoidable engine divergences are exempted by name in an allowlist cited to AE2UEL source, and a stall anywhere else fails the build. Each scenario gets a FRESH planner instance and the gate is skipped on runner timeouts (the 1s deadline makes the case inconclusive) — a abandoned worker's late writes must not pollute the gate's read. The plan's task order is CONSTRUCTED by topological sort of the pattern dependency graph (P0): folded rings keep the firing order their priming floor was probed under (the cycle is cut at the priming edges). For exact plans any such order completes — a deadlock needs a cycle of mutual waits, and the greedy drain of shared outputs merely delays a consumer by a pass — so the gate is demoted to a fallback assertion; the only order-stall exemption (single-dag/fibonacci/unbounded) left the table with the construction, leaving five. The two FALSE_POSITIVEs the suite once carried (fuzzy/variant-route, host-variant routing) were resolved on 2026-09-17 by translating the fixture into its real 1.12 shape — the reusable host tool becomes a wildcard-durability CRAFTING pattern with substitution enabled, which the CPU's craftable branch executes natively. Since then the suite runs 36/36 SUPPORTED with zero timeouts and zero exempted divergences. Plans over two million crafts trust the construction (the replay would cost real server-thread time).
 
 ## Capability conclusion
 
-**37/37 SUPPORTED — including the zero-missing closure of upstream's only FALSE_POSITIVE (carried since v1.9.6) — plus 38/38 boundary feasibility assertions**, zero flakiness across repeated fresh JVM runs.
+**36/36 SUPPORTED — including the zero-missing closure of upstream's only FALSE_POSITIVE (carried since v1.9.6) — plus 38/38 boundary feasibility assertions**, zero flakiness across repeated fresh JVM runs.
 
 ## Test families
 

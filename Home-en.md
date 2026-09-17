@@ -9,7 +9,7 @@ It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern byte
 ## Highlights
 
 - **Sub-second planning**: deep chains / Fibonacci-style exponential demand computed in milliseconds
-- **Correctness first**: all 37 reference-suite scenarios SUPPORTED — including the single FALSE_POSITIVE upstream carried since v1.9.6, now closed by the multi-pattern assignment solver
+- **Correctness first**: all 36 reference-suite scenarios SUPPORTED — including the single FALSE_POSITIVE upstream carried since v1.9.6, now closed by the multi-pattern assignment solver
 - **Stock-aware**: existing inventory is consumed first, shortfalls are crafted; catalyst feedback loops and conversion rings all get exact semantics
 - **Amplifying crafting rings**: self-feeding loops that net-grow per round, plus their whole family (byproduct intermediates, external-input rings, byproduct-rooted orders, coupled ring chains) solved algebraically with exact counts and disclosed startup capital
 - **Compatible**: AE2FC fluid patterns, AE2CT display trees, third-party "scaled pattern" wrappers — plug and play
@@ -30,7 +30,7 @@ It replaces AE2's recursive crafting-tree walk with **"pre-compiled pattern byte
 | [Architecture](Architecture-en) | Root-node replacement, VM bytecode, JIT cache, guard system |
 | [Multi-pattern solver](MultiPatternSolver-en) | The assignment solver that closed upstream's open problem |
 | [Performance](Performance-en) | Benchmark methodology, optimization history, per-release data |
-| [Testing](Testing-en) | How 267 tests are organized; the differential-testing methodology |
+| [Testing](Testing-en) | How 268 tests are organized; the differential-testing methodology |
 | [Differences & roadmap](Differences-and-Roadmap-en) | Deliberate deviations from upstream, unported items, gap status |
 
 ## Credits

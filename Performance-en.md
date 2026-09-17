@@ -5,7 +5,7 @@
 ## Methodology (read this before the numbers)
 
 - **Micro-benchmarks**: `PerfReportTest` runs **5 rounds of independent fixtures per JVM** (each round truly cold, no shared caches), pools all samples, and reports median and minimum; serious conclusions re-run on 2+ JVMs and take the minimum (`hotMin` is most robust against scheduler noise);
-- **Capability face**: the lightning suite runs 39 scenarios × 3 stock modes (one execution each; a family's first scenario includes first compilation + JIT warm-up — eliminated in production by the pre-compilation mixin, a measurement artifact) plus the 37-case boundary suite;
+- **Capability face**: the lightning suite runs 36 scenarios × 3 stock modes (one execution each; a family's first scenario includes first compilation + JIT warm-up — eliminated in production by the pre-compilation mixin, a measurement artifact) plus the 38-case boundary suite;
 - **Informational, always green**: performance tests assert correctness invariants only; timings print as `[perf]` lines and are never asserted (CI machines vary in speed);
 - **Per-release benchmarks**: every Release, CI builds automatically and writes the latest numbers into the block below (GitHub runner environment — for cross-release trend comparison only).
 
@@ -69,7 +69,7 @@ Micro-benchmarks (two JVM runs, slash-separated):
 | solverFib12Minimum, full pipeline | 3.4 / 3.8 ms | 3.6 / 3.3 ms | 3.1 / 2.7 ms | greedy + 2^10 enumeration + refinement + confirmation |
 | Dead-cycle guard, single check | — | ring 9.7 / 8.8 μs; chain 23.6 / 22.5 μs | ring 4.8 / 4.6 μs | zero cost in single-candidate cases |
 
-Only three of the 39 scenarios exceed 5 ms — all family cold-start artifacts or semantic-requirement confirmation replays.
+A handful of the 36 scenarios exceed 5 ms: the first case carries JVM/class-load warm-up (~56–62 ms, one-off), the rest are per-scenario cold compilation of their pattern families — all eliminated in production by the pre-compilation mixin.
 
 ## Optimization history (the post-port performance campaign)
 
