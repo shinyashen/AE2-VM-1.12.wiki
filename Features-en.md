@@ -111,7 +111,7 @@ The VM plan builds a LiteCraftTreeNode display tree directly (via a @Pseudo mixi
 
 ### Third-party gating
 
-The `AE2VMCraftingRegistry` whitelist: only registered machine sources go through the VM; everything unregistered keeps vanilla behavior.
+**Machine-sourced auto-orders are planned by the VM BY DEFAULT** — the native tree cannot carry net-gain rings or fluid patterns, so stock-keeper style devices silently stopped auto-ordering on such webs while the same manual order succeeded (the native fallback was the root cause). The rare foreign planner that needs the native tree structure is excluded via the `nativeTreeSourceMarkers` config (class/package substring); an explicit `AE2VMCraftingRegistry.register` call from a mod always wins back the VM.
 
 ### Pattern pre-compilation
 

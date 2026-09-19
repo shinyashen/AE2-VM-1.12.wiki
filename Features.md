@@ -117,7 +117,7 @@ VM 计划直接构建 LiteCraftTreeNode 显示树(@Pseudo mixin),AE2CT 的合成
 
 ### 第三方门控
 
-`AE2VMCraftingRegistry` 注册表:只有注册过的机器源才走 VM,未注册的一切保持原生行为。
+**机器源的自动下单默认全部由 VM 规划**——原生树无法承载净增环与流体样板,缓存指令器一类设备若走原生树会在这些网上静默失败(人工下单正常而自动不下单的根源)。极少数需要原生树结构的外来规划器用配置 `nativeTreeSourceMarkers`(类名/包名子串)排除,模组显式调用 `AE2VMCraftingRegistry.register` 始终赢回 VM。
 
 ### 样板预编译
 
